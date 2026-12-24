@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מיון מקורות – שלד העבודה</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Heebo:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-text">
+        <p class="eyebrow">מפת מקורות אקדמיים · ללא הרשמה וללא סיסמאות</p>
+        <h1 class="page-title">מיון מקורות בשלד העבודה</h1>
+        <p class="page-subtitle">
+          ריכוז מלא של המחקרים והדוחות מתוך
+          <span class="file-chip">בקרת_מקורות_מתוקנת.md</span>
+          ו-<span class="file-chip">שלד_העבודה.md</span> —
+          עם סינון מיידי לפי סוג המחקר, אוכלוסיית גיל ותפקיד בשלד.
+        </p>
+      </div>
+      <div class="header-stats" aria-label="סיכום כמותי">
+        <div class="stat-box">
+          <span class="stat-value" id="stat-active">0</span>
+          <span class="stat-label">פעילים (2020–2026)</span>
+        </div>
+        <div class="stat-box stat-box-muted">
+          <span class="stat-value" id="stat-rejected">0</span>
+          <span class="stat-label">נפסלו בבקרה</span>
+        </div>
+        <div class="stat-box stat-box-highlight">
+          <span class="stat-value" id="stat-visible">0</span>
+          <span class="stat-label">מוצגים כעת</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="filter-bar-sticky" aria-label="סינון לפי סוג מחקר">
+    <div class="container">
+      <div class="category-row" id="category-buttons" role="group" aria-label="קטגוריות מחקר"></div>
+    </div>
+  </section>
+
+  <main class="container main-content">
+    <section class="toolbar" aria-label="חיפוש וסינון משני">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M15.5 14h-.79l-.28-.27a6.471 6.471 0 0 0 1.57-4.23C16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+        </svg>
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="חיפוש לפי מחבר, כותרת, שנה, DOI או תפקיד..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="toolbar-controls">
+        <label class="select-wrap" aria-label="סינון לפי תפקיד בשלד">
+          <select id="role-select" class="control-select">
+            <option value="all">כל התפקידים בשלד</option>
+            <option value="מה ידוע">מה ידוע</option>
+            <option value="הסברים מתחרים">הסברים מתחרים</option>
+            <option value="הפערים">הפערים</option>
+            <option value="קריאה לאורך זמן">קריאה לאורך זמן</option>
+            <option value="מה העבודה תבדוק">מה העבודה תבדוק</option>
+            <option value="הופרד מהשלד">הופרד (PSMU)</option>
+            <option value="נפסל בבקרה">נפסל בבקרה</option>
+          </select>
+        </label>
+
+        <label class="select-wrap" aria-label="סינון לפי אוכלוסיית גיל או סוג פרסום">
+          <select id="audience-select" class="control-select">
+            <option value="all">כל הגילאים והסוגים</option>
+            <option value="teen">בני נוער (13–17)</option>
+            <option value="young_adult">בוגרים צעירים (18–25)</option>
+            <option value="broad">רב-גילאי / טווח רחב</option>
+            <option value="peer_reviewed">כתב עת שפיט</option>
+            <option value="institutional">דוח מוסדי / מדיניות</option>
+          </select>
+        </label>
+
+        <label class="select-wrap" aria-label="סינון לפי מסמך מקור">
+          <select id="source-select" class="control-select">
+            <option value="all">כל מסמכי המקור (36 פעילים)</option>
+            <option value="audit">בקרת_מקורות_מתוקנת.md בלבד (28 פעילים)</option>
+            <option value="outline">שלד_העבודה.md בלבד (8 פעילים)</option>
+          </select>
+        </label>
+
+        <label class="select-wrap" aria-label="מיון כרטיסים">
+          <select id="sort-select" class="control-select">
+            <option value="category">מיון: לפי קטגוריה</option>
+            <option value="year_desc">שנה: חדש לישן</option>
+            <option value="year_asc">שנה: ישן לחדש</option>
+            <option value="author">מחבר (A–Z)</option>
+          </select>
+        </label>
+
+        <button type="button" id="reset-btn" class="reset-btn" hidden>איפוס</button>
+      </div>
+    </section>
+
+    <div class="active-context" id="active-context" aria-live="polite">
+      <div class="context-main">
+        <strong id="context-title">כל המקורות הפעילים</strong>
+        <span class="context-desc" id="context-desc"></span>
+      </div>
+      <span class="results-badge" id="results-count"></span>
+    </div>
+
+    <section class="cards-grid" id="cards-grid" aria-label="רשימת כרטיסי מקורות"></section>
+
+    <div class="empty-state" id="empty-state" hidden>
+      <p class="empty-title">לא נמצאו מקורות התואמים לסינון הנוכחי.</p>
+      <p class="empty-sub">אפשר לנקות את החיפוש או לחזור לכל המקורות הפעילים.</p>
+      <button type="button" id="empty-reset-btn" class="empty-reset-btn">הצגת כל המקורות</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        נתוני הכלי נלקחו ישירות מתוך
+        <strong>בקרת_מקורות_מתוקנת.md</strong>
+        ו-<strong>שלד_העבודה.md</strong>.
+        מזהי DOI למאמרים שהופיעו בשלד ללא DOI מלא אומתו מול המאגרים האקדמיים.
+      </p>
+      <p class="footer-note">
+        לשימוש מקומי ופתוח · קליק על כפתור קטגוריה מסנן מיידית את הכרטיסים התואמים.
+      </p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>ה-DOI הועתק</div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
